@@ -1,0 +1,21 @@
+class InsufficentBalance(Exception):
+    pass
+
+class MustafaWallet:
+    def __init__(self, balance):
+        self.balance = balance
+        
+    def withdraw(self, amount):
+        if amount > self.balance:
+            raise InsufficentBalance("please found the account")
+        self.balance = amount
+        print("Transaction completed")
+        
+n1 = MustafaWallet(10000)
+try:
+    amount = float(input('Enter Amount:'))
+    n1.withdraw(amount)
+except InsufficentBalance as e:
+        print('Mustafa please go and top-up' , e)
+except ValueError as e:
+    print('Hey mustafa please enter a valid number')
